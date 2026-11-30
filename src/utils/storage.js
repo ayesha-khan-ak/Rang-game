@@ -1,4 +1,13 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorageNative from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
+
+const memoryStore = {};
+const MemoryStorage = {
+  getItem: async (key) => memoryStore[key] || null,
+  setItem: async (key, value) => { memoryStore[key] = value; },
+  removeItem: async (key) => { delete memoryStore[key]; },
+};
+const AsyncStorage = Platform.OS === 'web' ? MemoryStorage : AsyncStorageNative;
 import { saveScoreToFirebase, getScoresFromFirebase, clearFirebaseScores, isFirebaseEnabled } from './firebase';
 
 const SCORE_HISTORY_KEY = '@rang_score_history';

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, SafeAreaView, Alert } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../components/Button';
 import { COLORS, SPACING, SHADOWS } from '../styles/theme';
 import { getScoreHistory, clearScoreHistory } from '../utils/storage';
@@ -48,7 +49,7 @@ export default function ScoreHistoryScreen({ onBack }) {
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.header}>
         <Text style={styles.title}>📊 Score History</Text>
         <Text style={styles.storageTag}>

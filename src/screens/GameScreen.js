@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useCallback } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, Alert, Animated, Easing } from 'react-native';
+import { View, Text, StyleSheet, Alert, TouchableOpacity, Animated, Easing } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useGame } from '../context/GameContext';
 import { PHASES, SUIT_SYMBOLS, TEAM_NAMES } from '../game/constants';
 import ScoreBoard from '../components/ScoreBoard';
@@ -9,6 +10,7 @@ import PlayerPosition from '../components/PlayerPosition';
 import TrumpSelector from '../components/TrumpSelector';
 import HandoverScreen from './HandoverScreen';
 import Button from '../components/Button';
+import EmojiReactions from '../components/EmojiReactions';
 import { COLORS, SPACING } from '../styles/theme';
 
 export default function GameScreen({ onRoundOver, onGameOver, onQuit }) {
@@ -130,7 +132,7 @@ export default function GameScreen({ onRoundOver, onGameOver, onQuit }) {
   const validMoves = isMyTurn ? getValidMoves(viewingPlayer) : [];
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.container}>
         <ScoreBoard
           scores={state.scores}
@@ -232,16 +234,35 @@ export default function GameScreen({ onRoundOver, onGameOver, onQuit }) {
           />
         </View>
 
+        <EmojiReactions />
+
         <View style={styles.bottomBar}>
           <Text style={styles.viewingLabel}>
             Viewing: {state.players[viewingPlayer].name}
           </Text>
-          <Button
-            title="Quit"
-            onPress={onQuit}
-            variant="secondary"
-            style={styles.quitButton}
-          />
+          <View style={styles.bottomButtons}>
+            <TouchableOpacity
+              style={styles.restartBtn}
+              onPress={() => {
+                Alert.alert(
+                  '🔄 Restart Game',
+                  'Are you sure you want to restart? Current progress will be lost.',
+                  [
+                    { text: 'Cancel', style: 'cancel' },
+                    { text: 'Restart', style: 'destructive', onPress: onQuit },
+                  ]
+                );
+              }}
+            >
+              <Text style={styles.restartBtnText}>Restart</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.quitBtn}
+              onPress={onQuit}
+            >
+              <Text style={styles.quitBtnText}>Quit</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
     </SafeAreaView>
@@ -276,7 +297,7 @@ function DealingScreen({ roundNumber }) {
   });
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.loadingContainer}>
         <Animated.Text style={[styles.dealingIcon, { transform: [{ rotate: spin }, { scale: scaleAnim }] }]}>
           🃏
@@ -385,10 +406,35 @@ const styles = StyleSheet.create({
     color: COLORS.textMuted,
     fontSize: 11,
   },
-  quitButton: {
-    paddingHorizontal: 14,
+  bottomButtons: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  restartBtn: {
+    backgroundColor: COLORS.darkPanel,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    borderRadius: 8,
+    paddingHorizontal: 12,
     paddingVertical: 6,
-    minWidth: 60,
+  },
+  restartBtnText: {
+    color: COLORS.textGold,
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  quitBtn: {
+    backgroundColor: COLORS.darkPanel,
+    borderWidth: 1,
+    borderColor: COLORS.panelBorder,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  quitBtnText: {
+    color: COLORS.textMuted,
+    fontSize: 12,
+    fontWeight: '600',
   },
   aiTrumpNotice: {
     alignItems: 'center',

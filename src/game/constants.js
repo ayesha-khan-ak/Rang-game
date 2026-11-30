@@ -44,5 +44,5 @@ export const TEAM_NAMES = {
 
 export const TRICKS_TO_WIN = 7;
 export const TOTAL_TRICKS = 13;
-export const TARGET_SCORE = 5;
+export const TARGET_SCORE = 2;
 export const COURT_BONUS = 1;

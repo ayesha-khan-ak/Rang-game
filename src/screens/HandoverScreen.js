@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, Animated } from 'react-native';
+import { View, Text, StyleSheet, Animated } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../components/Button';
 import { COLORS, SPACING } from '../styles/theme';
 
@@ -39,7 +40,7 @@ export default function HandoverScreen({ playerName, teamName, onReady }) {
   }, []);
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe} edges={['top']}>
       <Animated.View style={[styles.container, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <Animated.View style={[styles.shield, { transform: [{ scale: pulseAnim }] }]}>
           <Text style={styles.lockIcon}>🔒</Text>

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, Animated } from 'react-native';
+import { View, Text, StyleSheet, Animated } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../components/Button';
 import { COLORS, SPACING, SHADOWS } from '../styles/theme';
 import { TEAM_NAMES } from '../game/constants';
@@ -32,7 +33,7 @@ export default function RoundResultScreen({ roundResults, scores, players, onNex
   const teamBPlayers = players.filter(p => p.team === 'B').map(p => p.name).join(' & ');
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.container}>
         <Text style={styles.title}>Round {roundResults.roundNumber} Complete</Text>
 
@@ -84,7 +85,7 @@ export default function RoundResultScreen({ roundResults, scores, players, onNex
                 <Text style={[styles.matchScore, { color: COLORS.teamB }]}>{scores.B}</Text>
               </View>
             </View>
-            <Text style={styles.targetText}>First to 5 wins the match</Text>
+            <Text style={styles.targetText}>First to 2 wins the match</Text>
           </View>
 
           <Button title="Next Round" onPress={onNextRound} />

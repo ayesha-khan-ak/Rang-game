@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GameProvider, useGame } from './src/context/GameContext';
 import { initFirebase } from './src/utils/firebase';
 import { seedSampleScores } from './src/utils/storage';
@@ -122,9 +123,11 @@ export default function App() {
   }, []);
 
   return (
-    <GameProvider>
-      <StatusBar style="light" />
-      <AppContent />
-    </GameProvider>
+    <SafeAreaProvider>
+      <GameProvider>
+        <StatusBar style="light" />
+        <AppContent />
+      </GameProvider>
+    </SafeAreaProvider>
   );
 }

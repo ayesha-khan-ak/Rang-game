@@ -99,17 +99,19 @@ export async function getScoreHistory() {
   if (isFirebaseEnabled()) {
     try {
       const firebaseData = await getScoresFromFirebase();
-      if (firebaseData.length > 0) {
-        return firebaseData.map((item) => ({
-          id: item.id,
-          date: item.date || item.createdAt,
-          teamAPlayers: item.teamAPlayers,
-          teamBPlayers: item.teamBPlayers,
-          scoreA: item.scoreA,
-          scoreB: item.scoreB,
-          winner: item.winner,
-          rounds: item.rounds,
-        }));
+      if (firebaseData && firebaseData.length > 0) {
+        return firebaseData
+          .filter(item => item && typeof item === 'object' && item.winner)
+          .map((item) => ({
+            id: item.id || Date.now().toString(),
+            date: item.date || item.createdAt || new Date().toISOString(),
+            teamAPlayers: Array.isArray(item.teamAPlayers) ? item.teamAPlayers : ['Unknown'],
+            teamBPlayers: Array.isArray(item.teamBPlayers) ? item.teamBPlayers : ['Unknown'],
+            scoreA: item.scoreA ?? 0,
+            scoreB: item.scoreB ?? 0,
+            winner: item.winner,
+            rounds: item.rounds || 0,
+          }));
       }
     } catch (e) {
       console.warn('Firebase fetch failed, using local:', e);

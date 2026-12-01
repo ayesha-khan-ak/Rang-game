@@ -70,8 +70,8 @@ export default function ScoreHistoryScreen({ onBack }) {
           </View>
         )}
 
-        {history.map((entry, index) => (
-          <View key={entry.id || index} style={[styles.card, SHADOWS.card]}>
+        {history.filter(entry => entry && typeof entry === 'object').map((entry, index) => (
+          <View key={entry.id || index} style={styles.card}>
             <View style={styles.cardHeader}>
               <Text style={styles.dateText}>{entry.date ? formatDate(entry.date) : 'Unknown'}</Text>
               <Text style={[

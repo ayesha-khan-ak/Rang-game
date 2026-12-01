@@ -13,7 +13,7 @@ import Button from '../components/Button';
 import EmojiReactions from '../components/EmojiReactions';
 import { COLORS, SPACING } from '../styles/theme';
 
-export default function GameScreen({ onRoundOver, onGameOver, onQuit }) {
+export default function GameScreen({ onRoundOver, onGameOver, onRestart, onQuit }) {
   const {
     state,
     dealNewRound,
@@ -249,7 +249,7 @@ export default function GameScreen({ onRoundOver, onGameOver, onQuit }) {
                   'Are you sure you want to restart? Current progress will be lost.',
                   [
                     { text: 'Cancel', style: 'cancel' },
-                    { text: 'Restart', style: 'destructive', onPress: onQuit },
+                    { text: 'Restart', style: 'destructive', onPress: onRestart },
                   ]
                 );
               }}

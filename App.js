@@ -78,6 +78,7 @@ function AppContent() {
         <GameScreen
           onRoundOver={handleRoundOver}
           onGameOver={handleGameOver}
+          onRestart={handlePlayAgain}
           onQuit={handleQuit}
         />
       );

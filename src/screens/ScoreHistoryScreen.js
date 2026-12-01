@@ -70,15 +70,15 @@ export default function ScoreHistoryScreen({ onBack }) {
           </View>
         )}
 
-        {history.map((entry) => (
-          <View key={entry.id} style={[styles.card, SHADOWS.card]}>
+        {history.map((entry, index) => (
+          <View key={entry.id || index} style={[styles.card, SHADOWS.card]}>
             <View style={styles.cardHeader}>
-              <Text style={styles.dateText}>{formatDate(entry.date)}</Text>
+              <Text style={styles.dateText}>{entry.date ? formatDate(entry.date) : 'Unknown'}</Text>
               <Text style={[
                 styles.winnerBadge,
                 { backgroundColor: entry.winner === 'A' ? COLORS.teamA : COLORS.teamB }
               ]}>
-                Team {entry.winner} Won
+                Team {entry.winner || '?'} Won
               </Text>
             </View>
 
@@ -86,25 +86,25 @@ export default function ScoreHistoryScreen({ onBack }) {
               <View style={styles.teamInfo}>
                 <Text style={styles.teamLabel}>Team A</Text>
                 <Text style={styles.teamMembers}>
-                  {entry.teamAPlayers.join(' & ')}
+                  {(entry.teamAPlayers || []).join(' & ') || 'Unknown'}
                 </Text>
                 <Text style={[styles.teamScore, { color: COLORS.teamA }]}>
-                  {entry.scoreA}
+                  {entry.scoreA ?? 0}
                 </Text>
               </View>
               <Text style={styles.vs}>vs</Text>
               <View style={styles.teamInfo}>
                 <Text style={styles.teamLabel}>Team B</Text>
                 <Text style={styles.teamMembers}>
-                  {entry.teamBPlayers.join(' & ')}
+                  {(entry.teamBPlayers || []).join(' & ') || 'Unknown'}
                 </Text>
                 <Text style={[styles.teamScore, { color: COLORS.teamB }]}>
-                  {entry.scoreB}
+                  {entry.scoreB ?? 0}
                 </Text>
               </View>
             </View>
 
-            <Text style={styles.roundsText}>{entry.rounds} rounds played</Text>
+            <Text style={styles.roundsText}>{entry.rounds || 0} rounds played</Text>
           </View>
         ))}
       </ScrollView>

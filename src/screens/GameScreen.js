@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useCallback } from 'react';
-import { View, Text, StyleSheet, Alert, TouchableOpacity, Animated, Easing } from 'react-native';
+import { View, Text, StyleSheet, Alert, TouchableOpacity,Platform,  Animated, Easing } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useGame } from '../context/GameContext';
 import { PHASES, SUIT_SYMBOLS, TEAM_NAMES } from '../game/constants';
@@ -241,17 +241,23 @@ export default function GameScreen({ onRoundOver, onGameOver, onRestart, onQuit 
             Viewing: {state.players[viewingPlayer].name}
           </Text>
           <View style={styles.bottomButtons}>
-            <TouchableOpacity
+                       <TouchableOpacity
               style={styles.restartBtn}
               onPress={() => {
-                Alert.alert(
-                  '🔄 Restart Game',
-                  'Are you sure you want to restart? Current progress will be lost.',
-                  [
-                    { text: 'Cancel', style: 'cancel' },
-                    { text: 'Restart', style: 'destructive', onPress: onRestart },
-                  ]
-                );
+                if (Platform.OS === 'web') {
+                  if (window.confirm('Are you sure you want to restart? Current progress will be lost.')) {
+                    onRestart();
+                  }
+                } else {
+                  Alert.alert(
+                    'Restart Game',
+                    'Are you sure you want to restart? Current progress will be lost.',
+                    [
+                      { text: 'Cancel', style: 'cancel' },
+                      { text: 'Restart', style: 'destructive', onPress: onRestart },
+                    ]
+                  );
+                }
               }}
             >
               <Text style={styles.restartBtnText}>Restart</Text>
